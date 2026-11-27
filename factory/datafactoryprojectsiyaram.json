@@ -1,0 +1,16 @@
+{
+	"name": "datafactoryprojectsiyaram",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "e0b3e4cd-71e5-43c0-a406-8ea41804a380",
+		"tenantId": "58776f27-a67b-481b-9571-6c258e97dd9f"
+	}
+}
