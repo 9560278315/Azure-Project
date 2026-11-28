@@ -11,12 +11,6 @@
 						"dependencyConditions": [
 							"Succeeded"
 						]
-					},
-					{
-						"activity": "current",
-						"dependencyConditions": [
-							"Succeeded"
-						]
 					}
 				],
 				"policy": {
@@ -62,7 +56,7 @@
 							"container": "bronze",
 							"folder": "cdc",
 							"file": {
-								"value": "@concat(pipeline().parameters.table,'_',variables('current'))",
+								"value": "@pipeline().parameters.table",
 								"type": "Expression"
 							}
 						}
@@ -106,24 +100,6 @@
 						}
 					},
 					"firstRowOnly": false
-				}
-			},
-			{
-				"name": "current",
-				"type": "SetVariable",
-				"dependsOn": [],
-				"policy": {
-					"secureOutput": false,
-					"secureInput": false
-				},
-				"userProperties": [
-					{
-						"name": ""
-					}
-				],
-				"typeProperties": {
-					"variableName": "",
-					"value": ""
 				}
 			}
 		],
