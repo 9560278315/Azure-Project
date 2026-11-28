@@ -114,6 +114,11 @@
 				"type": "string"
 			}
 		},
+		"variables": {
+			"current": {
+				"type": "String"
+			}
+		},
 		"annotations": []
 	}
 }
