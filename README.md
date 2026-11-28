@@ -35,7 +35,7 @@
 <img width="1920" height="970" alt="image" src="https://github.com/user-attachments/assets/fcefce38-57bc-4a6b-9881-6a01c3e825c4" />
 <img width="1918" height="977" alt="image" src="https://github.com/user-attachments/assets/0aa02ca5-f3f1-433d-a6d0-0314790ffe40" />
 select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}>'@{activity('last_ctc').output.value[0].cdc}'
-## back dated
+## back filling data
 select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}> '@{if(empty(pipeline().parameters.from_date),activity('last_ctc').output.value[0].cdc,pipeline().parameters.from_date)}'
 
 <img width="1911" height="971" alt="image" src="https://github.com/user-attachments/assets/9b479abc-f971-46d9-9586-aaf8dd88c116" />
