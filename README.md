@@ -23,3 +23,23 @@
 <img width="1918" height="975" alt="image" src="https://github.com/user-attachments/assets/eadee6aa-8d21-42d5-9565-c9b7e987fd0a" />
 
 <img width="1912" height="973" alt="image" src="https://github.com/user-attachments/assets/031c195c-eeca-4bcb-8041-56120d934535" />
+<img width="1917" height="982" alt="image" src="https://github.com/user-attachments/assets/d9445001-dee1-495a-a4c9-64965251c109" />
+
+<img width="1919" height="977" alt="image" src="https://github.com/user-attachments/assets/35a35396-227b-48a5-a037-b0bca9d89541" />
+<img width="1920" height="971" alt="image" src="https://github.com/user-attachments/assets/1761a814-1fe2-464f-bdc7-fa0612d295bd" />
+<img width="1920" height="978" alt="image" src="https://github.com/user-attachments/assets/0fea6907-eb7f-4cb6-b088-16ce580b37e0" />
+<img width="1916" height="986" alt="image" src="https://github.com/user-attachments/assets/86b1f1a4-3182-44de-8195-c115378cc83c" />
+<img width="1920" height="968" alt="image" src="https://github.com/user-attachments/assets/62f2c6e0-7269-4931-b38a-02cfa005cca6" />
+<img width="1913" height="957" alt="image" src="https://github.com/user-attachments/assets/017dd1b9-d776-4541-b722-07c9117cb6b4" />
+
+<img width="1920" height="970" alt="image" src="https://github.com/user-attachments/assets/fcefce38-57bc-4a6b-9881-6a01c3e825c4" />
+<img width="1918" height="977" alt="image" src="https://github.com/user-attachments/assets/0aa02ca5-f3f1-433d-a6d0-0314790ffe40" />
+select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}>'@{activity('last_ctc').output.value[0].cdc}'
+## back dated
+select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}> '@{if(empty(pipeline().parameters.from_date),activity('last_ctc').output.value[0].cdc,pipeline().parameters.from_date)}'
+
+<img width="1911" height="971" alt="image" src="https://github.com/user-attachments/assets/9b479abc-f971-46d9-9586-aaf8dd88c116" />
+
+<img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/ea5cc67f-ac0f-40bd-89bb-2b82cf783be1" />
+<img width="1920" height="972" alt="image" src="https://github.com/user-attachments/assets/7a860f4f-3efd-4544-8cc6-ad2507df11e8" />
+<img width="1920" height="976" alt="image" src="https://github.com/user-attachments/assets/9ea83f99-6f60-4366-8f34-7150a8e18445" />
