@@ -222,7 +222,7 @@
 						"referenceName": "Jsondynamic",
 						"type": "DatasetReference",
 						"parameters": {
-							"container": "container",
+							"container": "bronze",
 							"folder": "cdc",
 							"file": "empty.json"
 						}
