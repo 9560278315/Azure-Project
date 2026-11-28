@@ -122,11 +122,8 @@
 					}
 				],
 				"typeProperties": {
-					"variableName": "current",
-					"value": {
-						"value": "@formatDateTime(utcnow(), 'yyyyMMddHHmmss')",
-						"type": "Expression"
-					}
+					"variableName": "",
+					"value": ""
 				}
 			}
 		],
@@ -139,11 +136,6 @@
 			},
 			"cdc_col": {
 				"type": "string"
-			}
-		},
-		"variables": {
-			"current": {
-				"type": "String"
 			}
 		},
 		"annotations": []
