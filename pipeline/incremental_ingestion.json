@@ -62,7 +62,7 @@
 							"container": "bronze",
 							"folder": "cdc",
 							"file": {
-								"value": "@pipeline().parameters.table",
+								"value": "@concat(pipeline().parameters.table,'_',variables('current'))",
 								"type": "Expression"
 							}
 						}
