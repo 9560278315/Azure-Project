@@ -5,6 +5,8 @@
 			{
 				"name": "AzureSQLToLake",
 				"type": "Copy",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [
 					{
 						"activity": "last_ctc",
@@ -99,10 +101,7 @@
 						"parameters": {
 							"container": "bronze",
 							"folder": "cdc",
-							"file": {
-								"value": "@concat(pipeline().parameters.table,'_',variables('current'))",
-								"type": "Expression"
-							}
+							"file": "cdc.json"
 						}
 					},
 					"firstRowOnly": false
@@ -111,6 +110,8 @@
 			{
 				"name": "current",
 				"type": "SetVariable",
+				"state": "Inactive",
+				"onInactiveMarkAs": "Succeeded",
 				"dependsOn": [],
 				"policy": {
 					"secureOutput": false,
