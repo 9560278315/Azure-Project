@@ -165,6 +165,9 @@ Pipeline failed and success Alert mailes by Logic app
 <img width="1915" height="973" alt="image" src="https://github.com/user-attachments/assets/b46b89f2-d8e0-4a39-adb1-5f73e614eb41" />
 <img width="1920" height="979" alt="image" src="https://github.com/user-attachments/assets/ed6b68fc-0223-4601-839a-19d913c14259" />
 
+<img width="1914" height="972" alt="image" src="https://github.com/user-attachments/assets/b684ac28-f0cd-41c8-8c7d-825fb3e46870" />
+
+
 
 
 
