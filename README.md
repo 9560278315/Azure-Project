@@ -38,6 +38,10 @@ select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} whe
 ## back filling data
 select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}> '@{if(empty(pipeline().parameters.from_date),activity('last_ctc').output.value[0].cdc,pipeline().parameters.from_date)}'
 
+## before loop
+<img width="1918" height="983" alt="image" src="https://github.com/user-attachments/assets/77edd6c7-0de5-422a-a3a6-5c3ebc00faa6" />
+
+
 <img width="1911" height="971" alt="image" src="https://github.com/user-attachments/assets/9b479abc-f971-46d9-9586-aaf8dd88c116" />
 
 <img width="1917" height="966" alt="image" src="https://github.com/user-attachments/assets/ea5cc67f-ac0f-40bd-89bb-2b82cf783be1" />
