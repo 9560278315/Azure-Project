@@ -47,7 +47,14 @@ loop result
 <img width="1920" height="973" alt="image" src="https://github.com/user-attachments/assets/e4ba658a-8f87-4840-9c32-5302c7db5511" />
 <img width="1920" height="977" alt="image" src="https://github.com/user-attachments/assets/4e5d0f3c-1e48-4b15-8a0f-a489c11644ee" />
 pipeline fail for some tables as updated_at column is not available.
-<img width="1914" height="973" alt="image" src="https://github.com/user-attachments/assets/963fedcf-803d-4e24-8b99-bac3417018af" />
+<img width="1914" height="973" alt="image" src="https://github.com/user-attachments/assets/963fedcf-803d-4e24-8b99-bac3417018af" 
+
+  after correct column name
+
+  <img width="1917" height="971" alt="image" src="https://github.com/user-attachments/assets/03025414-c114-4b81-832c-8eb3fa7d8741" />
+<img width="1920" height="985" alt="image" src="https://github.com/user-attachments/assets/8ac28a3e-f0e3-4569-9fc2-9ce1a1fbbafb" />
+<img width="1920" height="972" alt="image" src="https://github.com/user-attachments/assets/ad835403-203c-4a19-9396-4143b4e18f06" />
+
 
 
 
