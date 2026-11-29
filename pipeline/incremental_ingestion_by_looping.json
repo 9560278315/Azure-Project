@@ -31,7 +31,7 @@
 					"source": {
 						"type": "AzureSqlSource",
 						"sqlReaderQuery": {
-							"value": "select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} where @{pipeline().parameters.cdc_col}> '@{if(empty(pipeline().parameters.from_date),activity('last_ctc').output.value[0].cdc,pipeline().parameters.from_date)}'",
+							"value": "select * from @{item().schema}.@{item().table} where @{item().cdc_col}> '@{if(empty(item().from_date),activity('last_ctc').output.value[0].cdc,item().from_date)}'",
 							"type": "Expression"
 						},
 						"queryTimeout": "02:00:00",
@@ -110,7 +110,7 @@
 						"parameters": {
 							"container": "bronze",
 							"folder": {
-								"value": "@{pipeline().parameters.table}_cdc",
+								"value": "@{item().table}_cdc ",
 								"type": "Expression"
 							},
 							"file": "cdc.json"
