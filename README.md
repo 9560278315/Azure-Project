@@ -43,6 +43,13 @@ select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} whe
 pipeline running
 <img width="1920" height="981" alt="image" src="https://github.com/user-attachments/assets/004a5d0e-7440-4555-99db-b84fbfce6bef" />
 
+loop result
+<img width="1920" height="973" alt="image" src="https://github.com/user-attachments/assets/e4ba658a-8f87-4840-9c32-5302c7db5511" />
+<img width="1920" height="977" alt="image" src="https://github.com/user-attachments/assets/4e5d0f3c-1e48-4b15-8a0f-a489c11644ee" />
+pipeline fail for some tables as updated_at column is not available.
+<img width="1914" height="973" alt="image" src="https://github.com/user-attachments/assets/963fedcf-803d-4e24-8b99-bac3417018af" />
+
+
 
 
 <img width="1911" height="971" alt="image" src="https://github.com/user-attachments/assets/9b479abc-f971-46d9-9586-aaf8dd88c116" />
