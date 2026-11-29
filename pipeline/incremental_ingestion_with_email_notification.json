@@ -343,7 +343,7 @@
 					"method": "POST",
 					"url": "https://prod-13.northcentralus.logic.azure.com:443/workflows/d31cc65f7987446c93375ddb08bd1c7b/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=lBUEvHWh9navbwcYCTd0G1Y2eBmlI-HDNZbFdRfD9bs",
 					"body": {
-						"value": "{\n    \"Pipeline_name\":\"@{pipeline().Pipeline}\",\n    \"Pipeline_ID\":\"@{pipeline().RunId}\"\n}",
+						"value": "{\n    \"Pipeline_name\":\"@{pipeline().Pipeline}\",\n    \"Pipeline_runID\":\"@{pipeline().RunId}\"\n}",
 						"type": "Expression"
 					}
 				}
