@@ -12,6 +12,7 @@
 						"value": "@pipeline().parameters.Loop_input",
 						"type": "Expression"
 					},
+					"isSequential": true,
 					"activities": [
 						{
 							"name": "AzureSQLToLake",
