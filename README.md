@@ -40,6 +40,9 @@ select * from @{pipeline().parameters.schema}.@{pipeline().parameters.table} whe
 
 ## before loop
 <img width="1918" height="983" alt="image" src="https://github.com/user-attachments/assets/77edd6c7-0de5-422a-a3a6-5c3ebc00faa6" />
+pipeline running
+<img width="1920" height="981" alt="image" src="https://github.com/user-attachments/assets/004a5d0e-7440-4555-99db-b84fbfce6bef" />
+
 
 
 <img width="1911" height="971" alt="image" src="https://github.com/user-attachments/assets/9b479abc-f971-46d9-9586-aaf8dd88c116" />
