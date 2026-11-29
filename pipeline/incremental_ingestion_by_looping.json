@@ -122,7 +122,7 @@
 									"parameters": {
 										"container": "bronze",
 										"folder": {
-											"value": "@{item().table}_cdc ",
+											"value": "@{trim(item().table)}_cdc",
 											"type": "Expression"
 										},
 										"file": "cdc.json"
