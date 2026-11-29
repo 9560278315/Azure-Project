@@ -1,5 +1,106 @@
 # Azure-Project
 
+# Incremental Data Pipeline with Azure Data Factory
+
+An end-to-end incremental (CDC-style) data pipeline that copies tables from a SQL source into Azure Data Lake Storage Gen2, sends failure alerts by email, and prepares the data for transformation in Databricks.
+
+## Architecture
+
+```
+SQL Database ──► Azure Data Factory ──► ADLS Gen2 (bronze) ──► Databricks (silver / gold)
+                        │
+                        └── on failure ──► Logic App ──► Gmail alert
+```
+
+## Tech Stack
+
+- Azure Data Factory (orchestration)
+- Azure SQL Database (source)
+- Azure Data Lake Storage Gen2 (storage)
+- Azure Logic Apps + Gmail connector (alerting)
+- Azure Databricks / Delta Lake (transformation)
+
+## How It Works
+
+1. A **config list** (JSON) defines which tables to load:
+   ```json
+   [
+     { "schema": "dbo", "table": "DimUser", "cdc_col": "updated_at", "from_date": "" }
+   ]
+   ```
+2. A **ForEach** activity loops over every table in the list.
+3. Inside the loop, for each table:
+   - **Lookup** reads the last watermark from `bronze/<table>_cdc/cdc.json`.
+   - **Copy** pulls only new or changed rows:
+     ```sql
+     select * from @{item().schema}.@{item().table}
+     where @{item().cdc_col} > '@{if(empty(item().from_date), activity('last_cdc').output.firstRow.cdc, item().from_date)}'
+     ```
+   - **Lookup/Script** gets `max(cdc_col)` from the source table.
+   - **Copy/Script** writes the new watermark back to `cdc.json`.
+4. On failure, a **Web activity** calls the Logic App, which emails the team.
+
+## Repository Structure
+
+```
+.
+├── pipeline/        # ADF pipeline JSON
+├── dataset/         # ADF datasets
+├── linkedService/   # Linked services (no secrets)
+├── trigger/         # Schedule triggers
+├── config/          # Table list / watermark config
+├── logic-app/       # Logic App workflow definition
+├── databricks/      # Notebooks (silver/gold)
+└── README.md
+```
+
+## Setup
+
+### Prerequisites
+- Azure subscription
+- ADF, ADLS Gen2 (container `bronze`), SQL Database, Logic App, Databricks workspace
+- Gmail account authorized in the Logic App connection
+
+### Steps
+1. Create the linked services (SQL, ADLS Gen2) and datasets.
+2. Seed the watermark file for each table, e.g. `bronze/DimUser_cdc/cdc.json`:
+   ```json
+   {"cdc": "1900-01-01"}
+   ```
+3. Import the pipeline JSON and publish.
+4. Deploy the Logic App and paste its HTTP POST URL into the pipeline's alert Web activity.
+5. Add a schedule trigger.
+
+## Alerting
+
+The Web activity sends this body to the Logic App:
+
+```json
+{
+  "Pipeline_name": "@{pipeline().Pipeline}",
+  "Pipeline_runID": "@{pipeline().RunId}"
+}
+```
+
+The Logic App emails the pipeline name and run ID to the team.
+
+## Lessons Learned
+
+- `item()` only works inside a ForEach, not in datasets. Pass values through dataset parameters.
+- Watch for stray spaces in path expressions (`_cdc /cdc.json`).
+- Each table's `cdc_col` must exist in that table.
+- Gmail connections need all OAuth scopes granted, or you get a 403.
+
+## Future Improvements
+
+- Merge CDC data into Delta tables in Databricks (silver/gold)
+- Add Get Metadata checks for first-run handling
+- Parameterize environments (dev/prod) with CI/CD
+
+## Author
+
+Siyaram · [LinkedIn](https://www.linkedin.com/in/siyaram123/)
+
 <img width="1912" height="814" alt="image" src="https://github.com/user-attachments/assets/e4d83443-20fc-4185-bee0-4abe47c76d3c" />
 
 <img width="1914" height="909" alt="image" src="https://github.com/user-attachments/assets/4badbb30-42b0-4300-9a7c-ea6ecdbd79ef" />
