@@ -54,6 +54,13 @@ pipeline fail for some tables as updated_at column is not available.
   <img width="1917" height="971" alt="image" src="https://github.com/user-attachments/assets/03025414-c114-4b81-832c-8eb3fa7d8741" />
 <img width="1920" height="985" alt="image" src="https://github.com/user-attachments/assets/8ac28a3e-f0e3-4569-9fc2-9ce1a1fbbafb" />
 <img width="1920" height="972" alt="image" src="https://github.com/user-attachments/assets/ad835403-203c-4a19-9396-4143b4e18f06" />
+<img width="1916" height="970" alt="image" src="https://github.com/user-attachments/assets/ec441e24-09d0-45de-9325-8198f2e2e164" />
+<img width="1920" height="978" alt="image" src="https://github.com/user-attachments/assets/7ffd4b9c-4ad6-40af-ab80-dddebf11984a" />
+Pipeline failed and success Alert mailes by Logic app
+
+<img width="1920" height="973" alt="image" src="https://github.com/user-attachments/assets/54de610b-a3d0-4532-8551-75d216de51dc" />
+<img width="1915" height="973" alt="image" src="https://github.com/user-attachments/assets/b46b89f2-d8e0-4a39-adb1-5f73e614eb41" />
+<img width="1920" height="979" alt="image" src="https://github.com/user-attachments/assets/ed6b68fc-0223-4601-839a-19d913c14259" />
 
 
 
