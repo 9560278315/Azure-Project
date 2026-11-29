@@ -225,7 +225,7 @@
 												{
 													"type": "Query",
 													"text": {
-														"value": "select max({item().cdc_col}) as cdc from @{item().schema}.@{item().table}",
+														"value": "select max(@{item().cdc_col}) as cdc from @{item().schema}.@{item().table}",
 														"type": "Expression"
 													}
 												}
